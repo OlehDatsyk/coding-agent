@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Agent</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/icons/logo.svg" alt="" class="brand-icon" />
+        <span>Coding Agent</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <img src="/icons/dashboard.svg" alt="" /> Dashboard
+        </button>
+        <button class="nav-item" data-view="editor">
+          <img src="/icons/editor.svg" alt="" /> Editor
+        </button>
+        <button class="nav-item" data-view="history">
+          <img src="/icons/history.svg" alt="" /> History
+        </button>
+        <button class="nav-item" data-view="prompts">
+          <img src="/icons/library.svg" alt="" /> Prompt Library
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="health-indicator" class="health-indicator">checking...</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- Dashboard view -->
+      <section id="view-dashboard" class="view active">
+        <header class="view-header">
+          <h1>Dashboard</h1>
+          <p>Overview of your coding agent activity.</p>
+        </header>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-total-runs">0</span>
+            <span class="stat-label">Total runs</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-total-tools">0</span>
+            <span class="stat-label">Tool calls made</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-total-prompts">0</span>
+            <span class="stat-label">Saved prompts</span>
+          </div>
+        </div>
+        <h2 class="section-title">Recent runs</h2>
+        <div id="dashboard-recent" class="list-container"></div>
+      </section>
+
+      <!-- Editor view -->
+      <section id="view-editor" class="view">
+        <header class="view-header">
+          <h1>Editor</h1>
+          <p>Run one of the seven agent actions on your code.</p>
+        </header>
+
+        <div class="editor-toolbar">
+          <div class="field">
+            <label for="action-select">Action</label>
+            <select id="action-select">
+              <option value="explain">Explain Code</option>
+              <option value="review">Review Code</option>
+              <option value="refactor">Refactor Code</option>
+              <option value="generate">Generate Code</option>
+              <option value="debug">Debug Code</option>
+              <option value="write_tests">Write Tests</option>
+              <option value="generate_docs">Generate Documentation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="language-select">Language</label>
+            <select id="language-select">
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="instructions-input">Instructions (optional)</label>
+          <textarea id="instructions-input" rows="2" placeholder="e.g. Focus on performance and add type hints."></textarea>
+        </div>
+
+        <div class="editor-grid">
+          <div class="editor-pane">
+            <div class="pane-header">
+              <span>Code</span>
+              <button id="clear-code-btn" class="btn-ghost">Clear</button>
+            </div>
+            <textarea id="code-input" class="code-area" spellcheck="false" placeholder="Paste or write your code here..."></textarea>
+          </div>
+          <div class="editor-pane">
+            <div class="pane-header">
+              <span>Agent Output</span>
+              <button id="copy-output-btn" class="btn-ghost">Copy</button>
+            </div>
+            <pre id="output-area" class="code-area output-area">Run the agent to see output here.</pre>
+          </div>
+        </div>
+
+        <div class="run-row">
+          <button id="run-agent-btn" class="btn-primary">Run Agent</button>
+          <span id="run-status" class="run-status"></span>
+        </div>
+
+        <div id="plan-panel" class="plan-panel hidden">
+          <h3>Agent Plan</h3>
+          <ol id="plan-list"></ol>
+        </div>
+
+        <div id="tools-panel" class="tools-panel hidden">
+          <h3>Tool Calls</h3>
+          <div id="tools-list"></div>
+        </div>
+      </section>
+
+      <!-- History view -->
+      <section id="view-history" class="view">
+        <header class="view-header">
+          <h1>History</h1>
+          <p>Every past agent run, most recent first.</p>
+        </header>
+        <div id="history-list" class="list-container"></div>
+      </section>
+
+      <!-- Prompt library view -->
+      <section id="view-prompts" class="view">
+        <header class="view-header">
+          <h1>Prompt Library</h1>
+          <p>Reusable prompt templates for common tasks.</p>
+        </header>
+
+        <form id="prompt-form" class="prompt-form">
+          <input id="prompt-title" type="text" placeholder="Prompt title" required />
+          <select id="prompt-action">
+            <option value="explain">Explain Code</option>
+            <option value="review">Review Code</option>
+            <option value="refactor">Refactor Code</option>
+            <option value="generate">Generate Code</option>
+            <option value="debug">Debug Code</option>
+            <option value="write_tests">Write Tests</option>
+            <option value="generate_docs">Generate Documentation</option>
+          </select>
+          <select id="prompt-language">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+          </select>
+          <textarea id="prompt-template" rows="2" placeholder="Prompt template text" required></textarea>
+          <button type="submit" class="btn-primary">Save Prompt</button>
+        </form>
+
+        <div id="prompts-list" class="list-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
