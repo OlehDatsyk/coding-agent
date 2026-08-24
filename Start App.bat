@@ -3,9 +3,9 @@ setlocal enabledelayedexpansion
 title Coding Agent - Startup
 cd /d "%~dp0"
 
-echo ============================================
-echo   Coding Agent - Windows Startup
-echo ============================================
+echo ============================================================
+echo   Coding Agent - Windows Startup (Was made by Oleh Datsyk)
+echo ============================================================
 echo.
 
 REM --- 1. Check Python is installed ------------------------------------

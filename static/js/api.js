@@ -1,6 +1,6 @@
 /**
  * Minimal fetch-based API client for the Coding Agent backend.
- * No build step, no dependencies — plain ES modules loaded via <script>.
+ * No build step, no dependencies - plain ES modules loaded via <script>.
  */
 const API = {
   async health() {
@@ -36,7 +36,8 @@ const API = {
 
   async deleteHistoryEntry(entryId) {
     const res = await fetch(`/api/history/${entryId}`, { method: "DELETE" });
-    if (!res.ok && res.status !== 204) throw new Error("Failed to delete history entry");
+    if (!res.ok && res.status !== 204)
+      throw new Error("Failed to delete history entry");
   },
 
   async listPrompts() {
@@ -60,6 +61,7 @@ const API = {
 
   async deletePrompt(promptId) {
     const res = await fetch(`/api/prompts/${promptId}`, { method: "DELETE" });
-    if (!res.ok && res.status !== 204) throw new Error("Failed to delete prompt");
+    if (!res.ok && res.status !== 204)
+      throw new Error("Failed to delete prompt");
   },
 };

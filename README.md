@@ -20,28 +20,28 @@ New to Python, VS Code, or APIs? See **[INSTRUCTION.md](INSTRUCTION.md)** for a 
 app/
 ├── main.py # FastAPI app factory & entrypoint
 ├── core/ # Cross-cutting concerns
-│   ├── config.py #   Settings (env vars via pydantic-settings)
-│   ├── logging.py #   Centralized logging setup
-│   └── exceptions.py #   Domain-specific exception types
+│   ├── config.py # Settings (env vars via pydantic-settings)
+│   ├── logging.py # Centralized logging setup
+│   └── exceptions.py # Domain-specific exception types
 ├── domain/ # Framework-free business entities
 │   ├── enums.py
 │   └── models.py
 ├── services/ # Business logic (the "use cases")
-│   ├── agent_service.py #   Orchestrates planning + tool calls + reasoning
-│   ├── openai_client.py #   Thin wrapper around the Responses API
-│   ├── tool_service.py #   Local tool definitions & execution
-│   ├── memory_service.py #   Per-session conversational memory
-│   ├── history_service.py #   Persisted run history
+│   ├── agent_service.py # Orchestrates planning + tool calls + reasoning
+│   ├── openai_client.py # Thin wrapper around the Responses API
+│   ├── tool_service.py # Local tool definitions & execution
+│   ├── memory_service.py # Per-session conversational memory
+│   ├── history_service.py # Persisted run history
 │   └── prompt_library_service.py
 ├── infrastructure/
 │   └── storage/json_store.py # Lightweight file-based persistence
 └── api/ # HTTP interface layer
-    ├── schemas.py #   Request/response models
-    ├── deps.py #   Dependency injection
-    └── routes/ #   explain/review/etc, history, prompts, health
+    ├── schemas.py # Request/response models
+    ├── deps.py # Dependency injection
+    └── routes/ # explain/review/etc, history, prompts, health
 
-static/                       # Vanilla HTML/CSS/JS dashboard (no build step)
-tests/                        # Pytest suite
+static/ # Vanilla HTML/CSS/JS dashboard (no build step)
+tests/ # Pytest suite
 ```
 
 Data flows one direction: **API -> Services -> Domain**, with infrastructure (storage, the OpenAI client) injected into services rather than imported by the domain layer. This keeps business logic testable without a running server or a real API key.

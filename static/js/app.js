@@ -36,10 +36,16 @@ function escapeHtml(str) {
 // --- View routing -----------------------------------------------------
 
 function switchView(viewName) {
-  document.querySelectorAll(".view").forEach((el) => el.classList.remove("active"));
-  document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("active"));
+  document
+    .querySelectorAll(".view")
+    .forEach((el) => el.classList.remove("active"));
+  document
+    .querySelectorAll(".nav-item")
+    .forEach((el) => el.classList.remove("active"));
   document.getElementById(`view-${viewName}`).classList.add("active");
-  document.querySelector(`.nav-item[data-view="${viewName}"]`).classList.add("active");
+  document
+    .querySelector(`.nav-item[data-view="${viewName}"]`)
+    .classList.add("active");
 
   if (viewName === "dashboard") refreshDashboard();
   if (viewName === "history") refreshHistory();
@@ -56,7 +62,9 @@ async function checkHealth() {
   const el = document.getElementById("health-indicator");
   try {
     const data = await API.health();
-    el.textContent = data.openai_configured ? "API connected" : "API key missing";
+    el.textContent = data.openai_configured
+      ? "API connected"
+      : "API key missing";
     el.className = `health-indicator ${data.openai_configured ? "ok" : "down"}`;
   } catch {
     el.textContent = "Server unreachable";
@@ -68,20 +76,24 @@ async function checkHealth() {
 
 async function refreshDashboard() {
   try {
-    const [history, prompts] = await Promise.all([API.listHistory(10), API.listPrompts()]);
+    const [history, prompts] = await Promise.all([
+      API.listHistory(10),
+      API.listPrompts(),
+    ]);
     state.history = history;
     state.prompts = prompts;
 
     document.getElementById("stat-total-runs").textContent = history.length;
     document.getElementById("stat-total-tools").textContent = history.reduce(
       (sum, h) => sum + (h.tool_calls?.length || 0),
-      0
+      0,
     );
     document.getElementById("stat-total-prompts").textContent = prompts.length;
 
     const container = document.getElementById("dashboard-recent");
     if (history.length === 0) {
-      container.innerHTML = '<div class="empty-state">No runs yet. Head to the Editor to get started.</div>';
+      container.innerHTML =
+        '<div class="empty-state">No runs yet. Head to the Editor to get started.</div>';
       return;
     }
     container.innerHTML = history
@@ -93,12 +105,13 @@ async function refreshDashboard() {
             <span class="badge">${ACTION_LABELS[h.action] || h.action} · ${h.language}</span>
             <span class="timestamp">${formatTime(h.created_at)}</span>
           </div>
-          <div class="list-item-body">${escapeHtml(h.output.slice(0, 240))}${h.output.length > 240 ? "…" : ""}</div>
-        </div>`
+          <div class="list-item-body">${escapeHtml(h.output.slice(0, 240))}${h.output.length > 240 ? "..." : ""}</div>
+        </div>`,
       )
       .join("");
   } catch (err) {
-    document.getElementById("dashboard-recent").innerHTML = `<div class="empty-state">${escapeHtml(err.message)}</div>`;
+    document.getElementById("dashboard-recent").innerHTML =
+      `<div class="empty-state">${escapeHtml(err.message)}</div>`;
   }
 }
 
@@ -118,13 +131,15 @@ document.getElementById("clear-code-btn").addEventListener("click", () => {
   codeInput.value = "";
 });
 
-document.getElementById("copy-output-btn").addEventListener("click", async () => {
-  await navigator.clipboard.writeText(outputArea.textContent);
-  const btn = document.getElementById("copy-output-btn");
-  const original = btn.textContent;
-  btn.textContent = "Copied!";
-  setTimeout(() => (btn.textContent = original), 1200);
-});
+document
+  .getElementById("copy-output-btn")
+  .addEventListener("click", async () => {
+    await navigator.clipboard.writeText(outputArea.textContent);
+    const btn = document.getElementById("copy-output-btn");
+    const original = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => (btn.textContent = original), 1200);
+  });
 
 runBtn.addEventListener("click", async () => {
   const action = document.getElementById("action-select").value;
@@ -138,7 +153,8 @@ runBtn.addEventListener("click", async () => {
   }
 
   runBtn.disabled = true;
-  runStatus.textContent = "Running agent (planning → tool calls → response)...";
+  runStatus.textContent =
+    "Running agent (planning -> tool calls -> response)...";
   outputArea.textContent = "";
   planPanel.classList.add("hidden");
   toolsPanel.classList.add("hidden");
@@ -157,7 +173,9 @@ runBtn.addEventListener("click", async () => {
     runStatus.textContent = `Done · session ${result.session_id.slice(0, 8)}`;
 
     if (result.plan?.length) {
-      planList.innerHTML = result.plan.map((s) => `<li>${escapeHtml(s.description)}</li>`).join("");
+      planList.innerHTML = result.plan
+        .map((s) => `<li>${escapeHtml(s.description)}</li>`)
+        .join("");
       planPanel.classList.remove("hidden");
     }
 
@@ -168,7 +186,7 @@ runBtn.addEventListener("click", async () => {
           <div class="tool-call-item">
             <div class="tool-call-name">${escapeHtml(t.tool_name)}(${escapeHtml(JSON.stringify(t.arguments))})</div>
             <div class="tool-call-result">${escapeHtml(t.result)}</div>
-          </div>`
+          </div>`,
         )
         .join("");
       toolsPanel.classList.remove("hidden");
@@ -202,8 +220,8 @@ async function refreshHistory() {
               <button class="btn-ghost delete-history-btn" data-id="${h.entry_id}">Delete</button>
             </span>
           </div>
-          <div class="list-item-body">${escapeHtml(h.output.slice(0, 500))}${h.output.length > 500 ? "…" : ""}</div>
-        </div>`
+          <div class="list-item-body">${escapeHtml(h.output.slice(0, 500))}${h.output.length > 500 ? "..." : ""}</div>
+        </div>`,
       )
       .join("");
 
@@ -245,7 +263,8 @@ async function refreshPrompts() {
   try {
     const prompts = await API.listPrompts();
     if (prompts.length === 0) {
-      container.innerHTML = '<div class="empty-state">No saved prompts yet.</div>';
+      container.innerHTML =
+        '<div class="empty-state">No saved prompts yet.</div>';
       return;
     }
     container.innerHTML = prompts
@@ -263,7 +282,7 @@ async function refreshPrompts() {
             <span class="badge">${ACTION_LABELS[p.action] || p.action} · ${p.language}</span><br/>
             ${escapeHtml(p.template)}
           </div>
-        </div>`
+        </div>`,
       )
       .join("");
 
