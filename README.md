@@ -1,5 +1,9 @@
 # Coding Agent
 
+> **Live demo:** [coding-agent-ajel.onrender.com](https://coding-agent-ajel.onrender.com) · **Repository:** [OlehDatsyk/coding-agent](https://github.com/OlehDatsyk/coding-agent)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 A modular, tool-using coding agent built with **FastAPI**, **Pydantic v2**, and the **OpenAI Responses API**. It exposes seven core agent capabilities (explain, review, refactor, generate, debug, write tests, generate docs) across five languages (Python, JavaScript, TypeScript, HTML, CSS), backed by planning, tool calling, short-term memory, and model reasoning.
 
 New to Python, VS Code, or APIs? See **[INSTRUCTION.md](INSTRUCTION.md)** for a complete zero-to-running walkthrough.
