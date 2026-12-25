@@ -21,3 +21,7 @@ jobs:
       - name: Lint (rules from pyproject.toml)
         run: ruff check .
       - run: python -m pytest -q
+      - name: Audit dependencies for known vulnerabilities
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
