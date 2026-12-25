@@ -10,7 +10,8 @@ parameter.
 from __future__ import annotations
 
 import re
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from app.core.exceptions import ToolExecutionError
 from app.core.logging import get_logger

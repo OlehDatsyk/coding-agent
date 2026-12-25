@@ -20,7 +20,9 @@ class AgentRunRequest(BaseModel):
     language: SupportedLanguage
     code: str = Field(default="", max_length=50_000)
     instructions: str = Field(default="", max_length=4_000)
-    session_id: str | None = Field(default=None, description="Reuse an existing session for memory continuity.")
+    session_id: str | None = Field(
+        default=None, description="Reuse an existing session for memory continuity."
+    )
 
 
 class PlanStepResponse(BaseModel):
