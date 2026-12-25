@@ -23,14 +23,20 @@ _DEFAULT_PROMPTS: list[dict[str, object]] = [
         "title": "Security-focused review",
         "action": AgentAction.REVIEW.value,
         "language": SupportedLanguage.PYTHON.value,
-        "template": "Review this code specifically for security vulnerabilities (injection, unsafe deserialization, secrets handling) and suggest fixes.",
+        "template": (
+            "Review this code specifically for security vulnerabilities (injection, "
+            "unsafe deserialization, secrets handling) and suggest fixes."
+        ),
         "tags": ["security", "review"],
     },
     {
         "title": "Refactor for readability",
         "action": AgentAction.REFACTOR.value,
         "language": SupportedLanguage.JAVASCRIPT.value,
-        "template": "Refactor this code to improve readability and reduce duplication without changing its behavior.",
+        "template": (
+            "Refactor this code to improve readability and reduce duplication "
+            "without changing its behavior."
+        ),
         "tags": ["readability", "clean-code"],
     },
     {

@@ -99,7 +99,9 @@ class AgentService:
         for step in plan.steps:
             step.status = PlanStepStatus.COMPLETED
 
-        self._memory.append_message(request.session_id, MessageRole.USER, request.instructions or request.code[:500])
+        self._memory.append_message(
+            request.session_id, MessageRole.USER, request.instructions or request.code[:500]
+        )
         self._memory.append_message(request.session_id, MessageRole.ASSISTANT, final_text[:2000])
 
         return AgentResult(
@@ -142,7 +144,9 @@ class AgentService:
 
         step_lines = [line.strip("-* \t") for line in raw_text.splitlines() if line.strip()]
         if not step_lines:
-            step_lines = [f"Analyze the provided {request.language.value} code and {request.action.value} it."]
+            step_lines = [
+                f"Analyze the provided {request.language.value} code and {request.action.value} it."
+            ]
 
         steps = [PlanStep(description=line) for line in step_lines[:5]]
         return ExecutionPlan(goal=goal, steps=steps)

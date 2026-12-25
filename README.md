@@ -98,6 +98,10 @@ curl -X POST http://127.0.0.1:8000/api/agent/run \
 pytest -v
 ```
 
+GitHub Actions runs `ruff check .` (rules in `pyproject.toml`) and the tests on
+every push to `main` and every pull request. The tests make no OpenAI calls,
+so no API key is needed.
+
 ## Configuration
 
 All configuration is via environment variables (see `.env.example`). Key ones:
